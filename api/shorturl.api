@@ -1,0 +1,45 @@
+syntax = "v1"
+
+type ConvertRequest {
+	LongUrl string `json:"longUrl" validate:"required"`
+	ExpireType string `json:"expireType,optional"`
+	ExpireAt string `json:"expireAt,optional"`
+}
+
+type ConvertResponse {
+	ShortUrl string `json:"shortUrl"`
+	Status string `json:"status"`
+	ExpireAt string `json:"expireAt,optional"`
+}
+
+type ShowRequset {
+	ShortUrl string `path:"shortUrl" validate:"required"`
+}
+
+type ShowResponse {
+	LongUrl string `json:"longUrl"`
+}
+
+type DisableRequest {
+	ShortUrl string `json:"shortUrl" validate:"required"`
+}
+
+type DisableResponse {
+	ShortUrl string `json:"shortUrl"`
+	Status string `json:"status"`
+	DisabledAt string `json:"disabledAt"`
+}
+
+@server (
+	auth: jwt
+)
+service shorturl-api {
+	@handler ConvertHandler
+	post /convert (ConvertRequest) returns (ConvertResponse)
+
+	@handler ShowHandler
+	get /:shortUrl (ShowRequset) returns (ShowResponse)
+
+	@handler DisableHandler
+	post /admin/disable (DisableRequest) returns (DisableResponse)
+}

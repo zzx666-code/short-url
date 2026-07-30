@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package rpc;
+
+option  go_package = "./rpc";
+
+message getLongUrlReq{
+  string shortUrl = 1;
+}
+
+message getLongUrlResp{
+  string LongUrl = 1;
+}
+
+service LongUrl{
+  rpc getLongUrl(getLongUrlReq) returns (getLongUrlResp);
+}

@@ -1,0 +1,32 @@
+Name: shorturl-api
+Host: 0.0.0.0
+Port: 8888
+
+ShortUrlDB:
+  DSN: "root:123456@tcp(127.0.0.1:3306)/gozero?parseTime=true"
+
+Sequence:
+  DSN: "root:123456@tcp(127.0.0.1:3306)/gozero?parseTime=true"
+
+Log:
+  Mode: "file"
+
+Redis:
+  Host: "127.0.0.1:6379"
+
+BaseString: "0123456789abcdefghijklmnopqrstuvwxyz"
+
+ShortDomain: 127.0.0.1:8888
+
+FakeWord: ["fuck","version","silly","10"]
+
+CacheRedis:
+  - Host: 127.0.0.1:6379
+
+UserRpcConf:
+  Etcd:
+    Hosts:
+      - 127.0.0.1:12379
+    Key: shorturl.rpc
+
+BloomFilterEnabled: true
